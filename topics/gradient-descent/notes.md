@@ -45,3 +45,6 @@ $b_{\text{new}} = b - L \cdot d_b(\text{MSE})$
 - adaptive
 
 **depends on what matches the data best/what I want**
+
+### Different Flavors of Gradient Descent
+

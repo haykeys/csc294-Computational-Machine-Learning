@@ -1,0 +1,37 @@
+## Decision Trees
+
+- easily interpretable
+- homogeneity
+    - measured with *gini index*: a value  between 0 and 0.5
+        - 0: data is completely homogeneous (meaning that they are all of the same class)
+        - 0.5: not homogeneous; same amount of data of both classes at the node
+
+- Do we care if the data is evenly split? $\rightarrow$ what is the right question to ask?
+- Addresses one vision of the data
+
+### Concerns about generalization... (Downsides of Decision Trees)
+
+- Bully predictor may lead to misclassification
+    - Usually becomes the root node (or the first variable you split on)
+- Overfitting
+    - order of the splits might be totally different depending on train
+    - can be controlled using depth, using less variables for each split, or *pruning* (growing tree out greedily to maximal growth, then trim)
+- In a decision tree, if a data point is misclassified, then it will ALWAYS be misclassified
+
+To overcome these, we can use **Ensemble Methods**
+
+## Random Forest
+
+- a common example of an ensemble method
+- sacrifices the interpretability
+- create a large grove of short decision trees (saplings)
+    - short = max depth
+    - random = which features each tree has access to
+        - the randomness can get you around the bully predictor
+- In a random forest, if a data point is misclassified, it is possible that it is not misclassified in some of the trees in the grove; the majority vote could label the data point as a part of the correct class 
+
+The problem of Decision Trees vs. Random Forest comes down to what we want to address — what is the end goal? interpretability, or do we want to think about and address the bully predictor?
+
+## CART: Classification and Regression Trees
+
+- 

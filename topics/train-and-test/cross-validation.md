@@ -5,16 +5,17 @@
 only in **supervised** machine learning
 (why? because in unsupervised, we don't have answers; don't know ground truth)
 
-- **Underfitting**: when model not adequately fit to the training data — happens when high training error
-- **Overfitting**: when model fit too perfectly to the training data; therefore, cannot be generalized (cannot make predictions to new data) — happens when training error is low and testing error is high
+- **Underfitting**: when model not adequately fit to the training data — happens when high training error (or when the training error is still coming down, because it should come down and "bottom out" or plateau)
+- **Overfitting**: when model fit too perfectly to the training data; therefore, cannot be generalized (cannot make predictions to new data) — happens when training error is low and testing error is high (if the test errors and train errors were to be graphed, the two lines would diverge)
+- Underfit and overfit are just ways to say that the model is not appropriate
 
     - **training error**: how well the model fits the data it learned from
     - **testing error**: how well it predicts data it has never seen
 
 **Bias/Variance trade off**
 
-- Every simplification of data will have bias; the more simplistic the model, the more bias
-- the more complicated the model, the slightest change in the data will cause huge changes in the model (variance)
+- Bias: the error introduced by approximating a complex phenomenon using a simple model
+- Variance: the amount the model would change if we had different training data
 
 ### Cross-Validation
 
