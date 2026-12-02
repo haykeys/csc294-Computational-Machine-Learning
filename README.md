@@ -2,14 +2,17 @@
 
 ## Topics
 
-| # | Topic | Notes | Examples |
-|---|-------|--------|---------|
-| 01 | [k-means](topics/k-means/) | [notes](topics/k-means/notes.md) | link code
-| 02 | [PCA](topics/PCA/) | [notes](topics/PCA/notes.md) | link code
-| 03 | [SVD](topics/SVD/) | [notes](topics/SVD/notes.md) | link code
-| 04 | [kNN](topics/kNN/) | [notes](topics/kNN/notes.md) | link code
-| 05 | [Linear Regression](topics/linear-regression/) | [notes](topics/linear-regression/notes.md) | link code
-| 06 | [Gradient Descent](topics/gradient-descent/) | [notes](topics/gradient-descent/notes.md) | link code
+| # | Topic | Notes | From scratch | Library |
+|---|-------|-------|--------------|---------|
+| 01 | k-means | [notes](topics/k-means/notes.md) | [step snippets](topics/k-means/notes.md#steps) (partial) | [sklearn](topics/k-means/notes.md#implementing-with-sklearn) |
+| 02 | PCA | [notes](topics/PCA/notes.md) | — | [sklearn](topics/PCA/notes.md#sklearn-implementation) |
+| 03 | SVD | [notes](topics/SVD/notes.md) | — | [NumPy](topics/SVD/notes.md#implementation) |
+| 04 | kNN | [notes](topics/kNN/notes.md) | — | [sklearn](topics/kNN/notes.md#steps-with-sklearn-implementation) |
+| 05 | Linear Regression | [notes](topics/linear-regression/notes.md) | [via gradient descent](topics/gradient-descent/implementation.py) | [sklearn](topics/linear-regression/notes.md#sklearn-implementation-training) |
+| 06 | Gradient Descent | [notes](topics/gradient-descent/notes.md) | [my implementation](topics/gradient-descent/implementation.py) | — |
+| 07 | Training, Testing & Cross-Validation | [notes](topics/train-and-test/cross-validation.md) | [LOOCV split](topics/train-and-test/cross-validation.md#leave-one-out-cross-validation-loocv) (partial) | — |
+| 08 | SVM | [notes](topics/SVM/notes.md) | — | [sklearn](topics/SVM/notes.md#implementation) |
+| 09 | Decision Trees & Random Forest | [notes](topics/trees/decision-trees) | — | — |
 
 ## Import Block
 
