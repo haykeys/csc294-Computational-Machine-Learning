@@ -1,18 +1,28 @@
 # CSC294 — Computational Machine Learning Portfolio
 
+## Tech Stack
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)
+![seaborn](https://img.shields.io/badge/seaborn-4C72B0)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)
+
 ## Topics
 
-| # | Topic | Notes | From scratch | Library |
-|---|-------|-------|--------------|---------|
-| 01 | k-means | [notes](topics/k-means/notes.md) | [step snippets](topics/k-means/notes.md#steps) (partial) | [sklearn](topics/k-means/notes.md#implementing-with-sklearn) |
-| 02 | PCA | [notes](topics/PCA/notes.md) | — | [sklearn](topics/PCA/notes.md#sklearn-implementation) |
-| 03 | SVD | [notes](topics/SVD/notes.md) | — | [NumPy](topics/SVD/notes.md#implementation) |
-| 04 | kNN | [notes](topics/kNN/notes.md) | — | [sklearn](topics/kNN/notes.md#steps-with-sklearn-implementation) |
-| 05 | Linear Regression | [notes](topics/linear-regression/notes.md) | [via gradient descent](topics/gradient-descent/implementation.py) | [sklearn](topics/linear-regression/notes.md#sklearn-implementation-training) |
-| 06 | Gradient Descent | [notes](topics/gradient-descent/notes.md) | [my implementation](topics/gradient-descent/implementation.py) | — |
-| 07 | Training, Testing & Cross-Validation | [notes](topics/train-and-test/cross-validation.md) | [LOOCV split](topics/train-and-test/cross-validation.md#leave-one-out-cross-validation-loocv) (partial) | — |
-| 08 | SVM | [notes](topics/SVM/notes.md) | — | [sklearn](topics/SVM/notes.md#implementation) |
-| 09 | Decision Trees & Random Forest | [notes](topics/trees/decision-trees) | — | — |
+| # | Topic | Notes | Implementation |
+|---|-------|-------|----------------|
+| 01 | k-means | [notes](topics/k-means/notes.md) | In notes: cold (partial) & sklearn |
+| 02 | PCA | [notes](topics/PCA/notes.md) | In notes: sklearn |
+| 03 | SVD | [notes](topics/SVD/notes.md) | In notes: NumPy |
+| 04 | kNN | [notes](topics/kNN/notes.md) | In notes: sklearn |
+| 05 | Linear Regression | [notes](topics/linear-regression/notes.md) | [cold, via gradient descent](topics/gradient-descent/implementation.py); in notes: sklearn |
+| 06 | Gradient Descent | [notes](topics/gradient-descent/notes.md) | [cold](topics/gradient-descent/implementation.py) |
+| 07 | Training, Testing & Cross-Validation | [notes](topics/train-and-test/cross-validation.md) | In notes: cold (partial) |
+| 08 | SVM | [notes](topics/SVM/notes.md) | In notes: sklearn |
+| 09 | Decision Trees & Random Forest | [notes](topics/trees/decision-trees) | — |
 
 ## Import Block
 
