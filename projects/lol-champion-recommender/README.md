@@ -1,15 +1,14 @@
-# CSC294 Project 1
+# Champion Recommender for League of Legends
 
 ## Repository Contents
 
-- [project1.py](project1.py)
-- [test_project1.py](test_project1.py)
+- [recommender.py](recommender.py)
+- [test_recommender.py](test_recommender.py)
 - [data](data/)
-  - raw
+  - raw data — not included
   - [player_champ.csv](data/player_champ.csv): counts how many games each player played on each champion, as a measure of preference
   - [pc_perf.csv](data/pc_perf.csv): scored each game by combining and averaging metrics such as KDA, gold, damage, CS, and vision score per minute to compute the performance score, which are then averaged for each player-champion group. 
-- [scratch](scratch/)
-- [.github/workflows/](.github/workflows/)
+- [notebooks](notebooks/)
 
 
 ## Introduction
@@ -51,7 +50,3 @@ For each user selected, the recommender systems select three new recommendations
 - [Medium - Scree Plot](https://sanchitamangale12.medium.com/scree-plot-733ed72c8608)
 - [Predicting the outcome of a League of Legends game based on Champion-Player Experience](https://github.com/reneleogp/ML-Prediction-LoL/tree/master)
 - Notes from MTH261: Computational Linear Algebra
-
-## Value-Add Statement
-
-The resources I consulted are as listed in the References section. I read through and analyzed the methods of the resources, examining how I can implement SVD using the approach that I know from this course to build a recommender system. I also found a similar project that handles similar data (scraped from different sources and the numbers are different in terms of how they were filtered and selected, but metrics are the same) but predicts the outcome of a game, in comparison to recommending a factor of the game. I followed along with the work of the resources above, learning how the flow of knowledge therefore leading to decisions within their projects, and trying to apply the best/standard practices to my project. I also consulted my notes from a math class I took last semester, to better understand the mathematical aspects of SVD and applying that to this specific case — breaking the matrices down to not just eigenvalues and other math-y concepts but to number of games played and performance scores helped me navigate through this project. My contribution was basically built off of what I learned from the resources; the tools that I know how to use and others used in their projects were different, so I had to "translate" that knowledge in a way that utilizes my current knowledge from the course rather than to learn a new tool. I also consulted Google by searching for certain syntax and operations; for example, I searched `numpy argsort` for key parameters and accessing the resulting elements, and `pandas iloc` to remind myself of how I can utilize the different pandas features to acquire the data I want.

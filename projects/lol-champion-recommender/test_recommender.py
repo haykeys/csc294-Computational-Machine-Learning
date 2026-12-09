@@ -1,7 +1,7 @@
 import pytest
 import pandas as pd
 import numpy as np
-import project1
+import recommender
 
 @pytest.fixture
 def small_matrix():
@@ -37,17 +37,17 @@ def sample_run(sample_data):
     """ Runs the full algorithm on the sample data
     """
 
-    games = project1.pivot_matrix(sample_data, "games", fill_value=0)
-    perf = project1.pivot_matrix(sample_data, "performance")
+    games = recommender.pivot_matrix(sample_data, "games", fill_value=0)
+    perf = recommender.pivot_matrix(sample_data, "performance")
 
     # Preference based - change k value to 2 since less data
-    X, row_avg = project1.normalize_pc(games)
-    U, S, Vt = project1.decompose(X)
-    reconstructed_games = project1.reconstruct(U, S, Vt, row_avg, 2)
+    X, row_avg = recommender.normalize_pc(games)
+    U, S, Vt = recommender.decompose(X)
+    reconstructed_games = recommender.reconstruct(U, S, Vt, row_avg, 2)
 
     # Performance based - change k value to 3
-    U2, S2, Vt2 = project1.decompose(perf)
-    reconstructed_perf = project1.reconstruct(U2, S2, Vt2, 0, 3)
+    U2, S2, Vt2 = recommender.decompose(perf)
+    reconstructed_perf = recommender.reconstruct(U2, S2, Vt2, 0, 3)
 
     return games, perf, reconstructed_games, reconstructed_perf
 
@@ -56,33 +56,33 @@ def sample_run(sample_data):
 # -------------- test pivot_matrix -------------
 
 def test_pivot_matrix_games_type_shape(sample_data):
-    games = project1.pivot_matrix(sample_data, "games", fill_value=0)
+    games = recommender.pivot_matrix(sample_data, "games", fill_value=0)
     assert isinstance(games, pd.DataFrame)
     assert games.shape == (4, 6)
 
 
 def test_pivot_matrix_games_nan(sample_data):
-    games = project1.pivot_matrix(sample_data, "games", fill_value=0)
+    games = recommender.pivot_matrix(sample_data, "games", fill_value=0)
     assert not games.isna().any().any()
 
 # -------------- test normalize_pc -------------
 
 def test_normalize_pc_games_type_shape(sample_data):
-    games = project1.pivot_matrix(sample_data, "games", fill_value=0)
-    X, row_avg = project1.normalize_pc(games)
+    games = recommender.pivot_matrix(sample_data, "games", fill_value=0)
+    X, row_avg = recommender.normalize_pc(games)
     assert isinstance(X, np.ndarray)
     assert X.shape == games.shape
     assert row_avg.shape == (4, 1)
 
 def test_normalize_pc_games_reverse_computation(sample_data):
-    games = project1.pivot_matrix(sample_data, "games", fill_value=0)
-    X, rowavg = project1.normalize_pc(games)
+    games = recommender.pivot_matrix(sample_data, "games", fill_value=0)
+    X, rowavg = recommender.normalize_pc(games)
     assert np.allclose(X + rowavg, np.log1p(games))
 
 # -------------- test decompose -------------
 
 def test_decompose_games_type_shapes(small_matrix):
-    U, S, Vt = project1.decompose(small_matrix)
+    U, S, Vt = recommender.decompose(small_matrix)
     assert isinstance(U, np.ndarray)
     assert U.shape == (3, 2)
     assert S.shape == (2,)
@@ -99,13 +99,13 @@ def test_reconstruct_games_type_shape(sample_run):
 
 def test_recommend_games_return_type_size(sample_run):
     games, perf, reconstructed_games, reconstructed_perf = sample_run
-    result = project1.recommend(games, perf, reconstructed_games, reconstructed_perf, 1, 3)
+    result = recommender.recommend(games, perf, reconstructed_games, reconstructed_perf, 1, 3)
     assert isinstance(result, tuple)
     assert len(result) == 4
 
 def test_recommend_returns_champion_names(sample_run):
     games = sample_run[0]
-    top_preference, top_performance, _, _ = project1.recommend(*sample_run, player_id=2)
+    top_preference, top_performance, _, _ = recommender.recommend(*sample_run, player_id=2)
     for champ in top_preference + top_performance:
         assert isinstance(champ, str)
         assert champ in games.columns
@@ -117,7 +117,7 @@ def test_recommend_returns_champion_names(sample_run):
 def test_recommend_excludes_played(sample_data, sample_run, player_id):
     played = set(sample_data.loc[sample_data["SummonerFk"] == player_id, "ChampionName"])
 
-    top_preference, top_performance, played_games, played_perf = project1.recommend(*sample_run, player_id=player_id)
+    top_preference, top_performance, played_games, played_perf = recommender.recommend(*sample_run, player_id=player_id)
 
     assert played.isdisjoint(top_preference)
     assert played.isdisjoint(top_performance)
